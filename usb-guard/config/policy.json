@@ -1,0 +1,23 @@
+{
+  "default_action": "block",
+  "non_storage_action": "log",
+  "settle_polls": 3,
+  "allowlist": [
+    {"vid": "0781", "pid": "5581", "serial": "4C530001230912105325", "owner": "IT Dept - SanDisk Ultra (Asset #U-014)"},
+    {"vid": "0951", "pid": "1666", "serial": "*", "owner": "Kingston DataTraveler - any unit (company-issued batch)"}
+  ],
+  "blocklist": [
+    {"vid": "1234", "pid": "*", "serial": "*", "reason": "Vendor ID reserved for known rogue implants"}
+  ],
+  "suspicious_serials": ["0000000000", "123456789ABC", "AAAAAAAAAAAA", "0123456789"],
+  "enforcement": {"dry_run": true, "lockdown_storage_on_critical": false},
+  "audit": {
+    "_note": "set source_dirs to folders whose files you want traced when copied to USB",
+    "source_dirs": [],
+    "bulk_files": 20,
+    "bulk_mb": 50,
+    "bulk_window_sec": 60,
+    "hash_limit_mb": 100,
+    "sensitive_extensions": [".docx", ".xlsx", ".pdf", ".pptx", ".db", ".sql", ".key", ".pem", ".csv", ".kdbx"]
+  }
+}
